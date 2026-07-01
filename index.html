@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Générateur d'équipe de double</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(135deg, #fef3e2, #ffe0d1);
+    padding: 2rem;
+  }
+
+  h1 {
+    text-align: center;
+    color: #4a2c1a;
+    margin: 0;
+  }
+
+  .choices {
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .choice {
+    border: none;
+    background: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    transition: transform 0.15s ease;
+  }
+
+  .choice:hover { transform: translateY(-4px) scale(1.05); }
+  .choice:active { transform: scale(0.97); }
+
+  .oval {
+    width: 160px;
+    height: 100px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    border: 4px solid #fff;
+  }
+
+  .aubergine .oval { background: radial-gradient(circle at 30% 30%, #8e5ba6, #4b2e5c); }
+  .abricot .oval { background: radial-gradient(circle at 30% 30%, #ffcf8a, #f2994a); }
+
+  .label {
+    font-weight: 600;
+    color: #4a2c1a;
+    font-size: 1.1rem;
+  }
+
+  #result {
+    min-height: 140px;
+    text-align: center;
+  }
+
+  .team-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 1.5rem 2.5rem;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    animation: pop 0.3s ease;
+  }
+
+  .vs {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #9c2a1f;
+    margin: 0.5rem 0;
+  }
+
+  .team-line {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #4a2c1a;
+  }
+
+  .stat-message {
+    margin-top: 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #f2994a;
+  }
+
+  @keyframes pop {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+  <h1>🎾 Générateur d'équipe de double</h1>
+
+  <div class="choices">
+    <button class="choice aubergine" onclick="genererEquipes('aubergine')">
+      <span class="oval">🍆</span>
+      <span class="label">Aubergine</span>
+    </button>
+    <button class="choice abricot" onclick="genererEquipes('abricot')">
+      <span class="oval">🍑</span>
+      <span class="label">Abricot</span>
+    </button>
+  </div>
+
+  <div id="result"></div>
+
+  <script>
+    const joueurs = ["Paul", "Greg", "Julien", "Fx"];
+
+    function melanger(tableau) {
+      const copie = [...tableau];
+      for (let i = copie.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copie[i], copie[j]] = [copie[j], copie[i]];
+      }
+      return copie;
+    }
+
+    function genererEquipes(fruit) {
+      const [a, b, c, d] = melanger(joueurs);
+      let message = '';
+      if (fruit === 'abricot') {
+        message = '<div class="stat-message">🍑 100% des joueurs ont cliqué ici</div>';
+      } else if (fruit === 'aubergine') {
+        message = '<div class="stat-message">🍆 je suis sur que tu avais d\'abord cliqué sur l\'abricot - c\'est de saison</div>';
+      }
+      document.getElementById("result").innerHTML = `
+        <div class="team-card">
+          <div class="team-line">${a} &amp; ${b}</div>
+          <div class="vs">VS</div>
+          <div class="team-line">${c} &amp; ${d}</div>
+          ${message}
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
